@@ -11,15 +11,30 @@ const CarCl = class
 
 class EVCL extends CarCl
 {
-    charge;
+    #charge;
     constructor(make,speed,charge)
     {
         super(make,speed);
 
-        this.charge = charge;
+        this.#charge = charge;
+    }
+
+    accelerate()
+    {
+        this.speed+=20;
+        this.charge-=1;
+        console.log('Your Speed is Increasing');
+        return this;
+    }
+
+    chargeBattery()
+    {
+        console.log('Your battery is Charging');
+        return this;
     }
 }
 
-const rivian = new EVCL('Rivian',100,50)
+const rivian = new EVCL('Rivian',100,50);
+rivian.accelerate().chargeBattery();
 
 console.log(rivian);
