@@ -21,20 +21,21 @@ class EVCL extends CarCl
 
     accelerate()
     {
+        this.#chargeBattery();
         this.speed+=20;
         this.charge-=1;
         console.log('Your Speed is Increasing');
         return this;
     }
 
-    chargeBattery()
+    #chargeBattery()
     {
         console.log('Your battery is Charging');
         return this;
     }
 }
-
 const rivian = new EVCL('Rivian',100,50);
-rivian.accelerate().chargeBattery();
+console.log(rivian.charge);
+rivian.accelerate();
 
 console.log(rivian);
